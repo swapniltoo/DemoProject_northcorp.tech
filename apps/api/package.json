@@ -1,0 +1,32 @@
+{
+  "name": "@reviewer/api",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/server.js",
+  "types": "dist/server.d.ts",
+  "scripts": {
+    "predev": "npm run build --workspace @reviewer/shared",
+    "dev": "tsx watch src/server.ts",
+    "prebuild": "npm run build --workspace @reviewer/shared",
+    "build": "tsc -p tsconfig.json",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "pretest": "npm run build --workspace @reviewer/shared",
+    "test": "vitest run",
+    "db:init": "tsx src/db/init.ts"
+  },
+  "dependencies": {
+    "@reviewer/shared": "0.1.0",
+    "better-sqlite3": "^12.6.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "tsx": "^4.19.1",
+    "vitest": "^2.1.1"
+  }
+}
